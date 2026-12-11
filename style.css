@@ -121,6 +121,20 @@ section.block > h2 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 1
 .skill-grid dt { font-weight: 700; color: var(--ink); font-size: .9rem; }
 .skill-grid dd { margin: 0 0 .5rem; color: var(--text); font-size: .93rem; }
 
+
+/* Organization logos: plain marks that sit directly on the page */
+.entry.has-logo { display: grid; grid-template-columns: 52px 1fr; gap: 1.2rem; align-items: start; }
+.org-logo { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+.org-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.org-logo img[src$="wisecities.png"] { border-radius: 11px; }
+.logo-dark { display: none !important; }
+[data-theme="dark"] .logo-light { display: none !important; }
+[data-theme="dark"] .logo-dark { display: block !important; }
+@media (max-width: 560px) {
+  .entry.has-logo { grid-template-columns: 40px 1fr; gap: .8rem; }
+  .org-logo { width: 40px; height: 40px; }
+}
+
 /* Footer */
 footer { border-top: 1px solid var(--border); margin-top: 2rem; padding: 2.5rem 0 3rem; background: var(--surface); }
 footer .wrap { display: flex; flex-direction: column; gap: .6rem; }
@@ -156,3 +170,5 @@ table.data tr.hl td { font-weight: 700; color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print { .topbar, #themeToggle { display: none; } }
+
+[hidden] { display: none !important; }

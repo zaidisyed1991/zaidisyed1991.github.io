@@ -32,12 +32,16 @@
     var t = e.role || e.degree || e.title;
     var org = e.org || e.school || "";
     var place = e.place ? " · " + e.place : "";
-    return '<div class="entry"><div class="entry-head"><div><span class="entry-title">' + esc(t) + "</span>" +
+    var mark = e.logo
+      ? '<div class="org-logo"><img class="' + (e.logoDark ? "logo-light" : "") + '" src="' + esc(e.logo) + '" alt="" loading="lazy" />' +
+        (e.logoDark ? '<img class="logo-dark" src="' + esc(e.logoDark) + '" alt="" loading="lazy" />' : "") + "</div>"
+      : e.logoBlank ? '<div class="org-logo" aria-hidden="true"></div>' : "";
+    var body = '<div class="entry-head"><div><span class="entry-title">' + esc(t) + "</span>" +
       (org ? '<div class="muted small">' + esc(org) + esc(place) + "</div>" : "") +
       '</div><div class="entry-date">' + esc(e.period) + "</div></div>" +
       (e.bullets ? "<ul>" + e.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" : "") +
-      (e.tags ? '<div class="tags">' + e.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "") +
-      "</div>";
+      (e.tags ? '<div class="tags">' + e.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "");
+    return '<div class="entry' + (mark ? " has-logo" : "") + '">' + mark + "<div>" + body + "</div></div>";
   }
   var sections = [
     ["research", "Research", function (list) {

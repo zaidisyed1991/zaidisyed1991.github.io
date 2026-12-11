@@ -76,6 +76,8 @@ const SITE = {
     {
       role: "AI Engineer",
       org: "Leidos",
+      logo: "images/logos/leidos.svg",
+      logoDark: "images/logos/leidos-dark.svg",
       place: "San Diego, CA",
       period: "Jan 2026 – Present",
       bullets: [
@@ -89,6 +91,7 @@ const SITE = {
     {
       role: "Research Assistant",
       org: "Robotics Algorithms & Autonomous Systems (RAAS) Lab, University of Maryland",
+      logoBlank: true,
       place: "College Park, MD",
       period: "Jan 2024 – Dec 2026",
       bullets: [
@@ -101,6 +104,7 @@ const SITE = {
     {
       role: "Software Engineer (first engineer hired)",
       org: "WiseCities",
+      logo: "images/logos/wisecities.png",
       place: "Washington, DC",
       period: "Mar 2022 – Sep 2023",
       bullets: [
@@ -115,6 +119,7 @@ const SITE = {
     {
       role: "Software Engineer Intern",
       org: "Google",
+      logo: "images/logos/google.svg",
       place: "Mountain View, CA",
       period: "May – Aug 2021",
       bullets: [
