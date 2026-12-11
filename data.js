@@ -33,7 +33,7 @@ const SITE = {
       wip: false,
       logo: "images/aamas-2025-logo.png",
       logoAlt: "AAMAS 2025, Detroit",
-      summary: "Contrastive pre-training of a communication mechanism so that agents can “see” beyond their sight range through messages, and keep coordinating when the sight range at test time differs from training. Third author; sole undergraduate researcher.",
+      summary: "Contrastive pre-training of a communication mechanism so that agents can “see” beyond their sight range through messages, and keep coordinating when the sight range at test time differs from training. Third author; sole undergraduate researcher; experimental pipeline, baselines, and evaluation.",
       page: "research/tactic.html",
     },
     {
@@ -96,6 +96,7 @@ const SITE = {
       period: "Jan 2024 – Dec 2026",
       bullets: [
         "Co-authored TACTIC (AAMAS 2025) on inter-agent communication in multi-agent reinforcement learning.",
+        "Set up SMACv2 and the QMIX-based training and evaluation pipeline, reproduced baselines, and ran experiments for TACTIC.",
         "Designed distributed PyTorch training pipelines supporting more than 5,000 experiment runs, with automated hyperparameter sweeps in Weights & Biases.",
         "Advised by Prof. Pratap Tokekar for the SMART-MASIA honors thesis.",
       ],

@@ -52,7 +52,7 @@
       <li>an <strong>adaptive message generator</strong> that produces messages from a partial observation, trained with randomly varied sight ranges so it does not overfit to one;</li>
       <li>a <strong>message-observation integrator</strong> that combines an agent&rsquo;s local observation with the messages it receives.</li>
     </ul>
-    <p>Two supervised-contrastive objectives drive the pre-training: <em>Global Information Alignment</em>, which aligns egocentric embeddings across agents and timesteps, and <em>Feature Integration Alignment</em>, which aligns the integrated (observation + messages) feature with the agent&rsquo;s egocentric embedding. Auxiliary reconstruction and dynamics (forward and inverse) losses encourage informative, temporally coherent representations. The pre-trained modules are then integrated with QMIX for online policy learning.</p>
+    <p>Two supervised-contrastive objectives drive the pre-training: <em>Global Information Alignment</em>, which aligns egocentric embeddings across agents and timesteps, and <em>Feature Integration Alignment</em>, which aligns the integrated (observation + messages) feature with the agent&rsquo;s egocentric embedding. Auxiliary reconstruction and dynamics (forward and inverse) losses encourage informative, temporally coherent representations. In the online stage, the pre-trained message generator and message-observation integrator are integrated with QMIX and <strong>kept frozen</strong> (not updated) while the task-specific policy and mixing network are trained.</p>
 
     <figure>
       <img src="../images/tactic-offline-pipeline.png" alt="Diagram of TACTIC's offline training pipeline: message generator, message-observation integrator, egocentric state encoder, two contrastive losses, and auxiliary reconstruction and dynamics losses." loading="lazy" />
@@ -60,7 +60,7 @@
     </figure>
 
     <h2>Experimental setup</h2>
-    <p>Evaluation uses the <strong>SMACv2</strong> StarCraft II benchmark on Terran, Protoss, and Zerg maps, each with 5, 10, and 20 agents. Baselines are QMIX, QMIX-Att, NDQ, and TarMAC. Policies are trained at one sight range and tested across a range of others, so the key question is generalization across sight ranges.</p>
+    <p>Evaluation uses the <strong>SMACv2</strong> StarCraft II benchmark on Terran, Protoss, and Zerg maps, each with 5, 10, and 20 agents. Baselines are QMIX, QMIX-Att, NDQ, and TarMAC. Policies are trained at one sight range and tested across a range of others, so the key question is generalization across sight ranges. Reported results are from five independent runs with different random seeds.</p>
 
     <figure>
       <img src="../images/tactic-training-curves.png" alt="Grid of training curves showing mean battle win rate over timesteps for TACTIC and four baselines across Protoss, Terran and Zerg maps at several sight-range ratios." loading="lazy" />
@@ -72,7 +72,14 @@
     <p>For exact numbers, learning curves, and the full set of generalization heatmaps, please see the <a href="https://arxiv.org/pdf/2501.02174" target="_blank" rel="noopener">paper</a>.</p>
 
     <h2>My contribution</h2>
-    <p>I contributed to this work as a research assistant in the RAAS Lab, supervised by Prof. Pratap Tokekar, and am the third author. I was the only undergraduate researcher on the project. My research infrastructure work in the lab included distributed PyTorch training pipelines with automated hyperparameter sweeps in Weights &amp; Biases.</p>
+    <p>I was the sole undergraduate researcher on this project, working in the RAAS Lab under Prof. Pratap Tokekar. My work was on the experimental side:</p>
+    <ul>
+      <li>setting up SMACv2 and the QMIX-based training and evaluation pipeline used for the experiments;</li>
+      <li>reproducing baseline methods, so that comparisons with TACTIC rested on reliable reference results;</li>
+      <li>running and supporting training and evaluation jobs across the SMACv2 scenarios and configurations;</li>
+      <li>helping analyze results, prepare plots and captions, and edit the description of the experiments.</li>
+    </ul>
+    <p>The design of the method itself, including the egocentric encoder, message generator, message-observation integrator, and the contrastive objectives, is the work of the research team.</p>
 
     <h2>Limitations and open questions</h2>
     <ul>
