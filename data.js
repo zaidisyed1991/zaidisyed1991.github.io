@@ -91,7 +91,7 @@ const SITE = {
     {
       role: "Research Assistant",
       org: "Robotics Algorithms & Autonomous Systems (RAAS) Lab, University of Maryland",
-      logoBlank: true,
+      logo: "images/logos/umd.png",
       place: "College Park, MD",
       period: "Jan 2024 – Dec 2026",
       bullets: [
@@ -135,6 +135,7 @@ const SITE = {
     {
       role: "Teaching Assistant",
       org: "Department of Computer Science, University of Maryland",
+      logo: "images/logos/umd.png",
       period: "Aug 2021 – Dec 2023",
       bullets: [
         "Selected by CS faculty to assist across five undergraduate courses, from introductory to advanced.",
@@ -148,6 +149,7 @@ const SITE = {
     {
       degree: "B.S. in Computer Science, University of Maryland, College Park",
       school: "College of Computer, Mathematical, and Natural Sciences",
+      logo: "images/logos/umd.png",
       period: "Expected December 2026",
       bullets: [
         "Computer Science Honors · Dean’s List, Fall 2020 – Spring 2023 (six semesters)",
@@ -162,18 +164,21 @@ const SITE = {
     {
       role: "CS Department Council — Undergraduate Member",
       org: "University of Maryland",
+      logo: "images/logos/umd.png",
       period: "Aug 2023 – Aug 2024",
       bullets: ["Elected undergraduate representative and advisory member to the CS Department Chair, Prof. Matthias Zwicker; brought student perspectives to departmental matters. The council met once per semester."],
     },
     {
       role: "CS Department Education Committee — Undergraduate Member",
       org: "University of Maryland",
+      logo: "images/logos/umd.png",
       period: "Aug 2020 – Aug 2022",
       bullets: ["Elected by undergraduates to a committee led by CS Program Director Prof. David Mount, with faculty, advisors, staff, and students; contributed to discussions on program updates and development. The committee met twice per semester."],
     },
     {
       role: "I4C Student Advisory Board",
       org: "",
+      logoBlank: true,
       period: "Jan 2019 – May 2020",
       bullets: ["Helped organize computer science talks for underrepresented students."],
     },
