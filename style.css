@@ -16,17 +16,19 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 [data-theme="dark"] {
-  --bg: #0b1220;
-  --surface: #111b2e;
-  --ink: #eaf0fa;
-  --text: #cdd7e8;
-  --muted: #92a0b8;
-  --border: #22304a;
-  --accent: #4fd1c5;
-  --accent-soft: #12303a;
-  --accent-ink: #06222a;
-  --warn-bg: #3a2d10;
-  --warn-ink: #f3d58a;
+  /* Palette modeled on al-folio's dark theme */
+  color-scheme: dark;
+  --bg: #1c1c1d;
+  --surface: #212529;
+  --ink: #f2f2f2;
+  --text: #e8e8e8;
+  --muted: #9b9b9b;
+  --border: #424246;
+  --accent: #2698ba;
+  --accent-soft: #1d3a44;
+  --accent-ink: #101214;
+  --warn-bg: #6b5900;
+  --warn-ink: #fff2af;
 }
 
 * { box-sizing: border-box; }
@@ -59,11 +61,11 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; }
 }
 #themeToggle:hover { border-color: var(--accent); }
 
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; align-items: center; padding: 3.5rem 0 2.5rem; }
-.hero img { width: 220px; height: 220px; object-fit: cover; object-position: center 20%; border-radius: 20px; border: 1px solid var(--border); background: var(--border); }
+.hero { display: grid; grid-template-columns: minmax(240px, 300px) 1fr; gap: 3rem; align-items: center; padding: 3.5rem 0 2.5rem; }
+.hero img { justify-self: start; width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 15%; border-radius: 20px; border: 1px solid var(--border); background: var(--border); }
 .eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 .4rem; }
 .hero h1 { font-family: var(--serif); font-size: clamp(2.1rem, 5vw, 3rem); margin: 0 0 .3rem; }
 .hero .tagline { font-size: 1.2rem; color: var(--muted); margin: 0 0 1rem; }
@@ -142,7 +144,7 @@ table.data tr.hl td { font-weight: 700; color: var(--ink); }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; text-align: left; padding-top: 2rem; }
-  .hero img { width: 150px; height: 150px; }
+  .hero img { max-width: 220px; }
   .topbar nav { display: none; }
   .topbar { justify-content: space-between; }
   .meta { grid-template-columns: 1fr; }
