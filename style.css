@@ -172,3 +172,6 @@ table.data tr.hl td { font-weight: 700; color: var(--ink); }
 @media print { .topbar, #themeToggle { display: none; } }
 
 [hidden] { display: none !important; }
+
+/* UMD seal has black lettering: sit it on a plain white disc in dark mode (artwork itself unaltered) */
+[data-theme="dark"] .org-logo img[src$="umd-seal.png"] { background: #ffffff; border-radius: 50%; padding: 3px; }
