@@ -12,7 +12,7 @@ const SITE = {
     photo: "images/profile.jpg",
     location: "San Diego, California",
     email: "szaidi@umd.edu",
-    cv: "", // add e.g. "Syed_Zaidi_CV.pdf" once a version without your phone number exists
+    cv: "Syed_Zaidi_CV.pdf",
     links: {
       GitHub: "https://github.com/zaidisyed1991",
       LinkedIn: "https://www.linkedin.com/in/syed-zaidi-62bb80120/",
