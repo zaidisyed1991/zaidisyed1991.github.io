@@ -41,6 +41,10 @@
       '</div><div class="entry-date">' + esc(e.period) + "</div></div>" +
       (e.bullets ? "<ul>" + e.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" : "") +
       (e.tags ? '<div class="tags">' + e.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "");
+    if (e.banner) {
+      return '<div class="edu-card"><div class="edu-banner"><img src="' + esc(e.banner) + '" alt="' + esc(e.bannerAlt || "") + '" /></div>' +
+        '<div class="edu-body">' + body + "</div></div>";
+    }
     return '<div class="entry' + (mark ? " has-logo" : "") + '">' + mark + "<div>" + body + "</div></div>";
   }
   var sections = [

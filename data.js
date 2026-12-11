@@ -120,9 +120,9 @@ const SITE = {
     {
       role: "Software Engineer Intern",
       org: "Google",
-      logo: "images/logos/google.svg",
+      logo: "images/logos/google.png",
       place: "Mountain View, CA",
-      period: "May – Aug 2021",
+      period: "May 2021 – Aug 2021",
       bullets: [
         "Owned an AI-driven search-optimization project that increased platform scalability by 20%.",
         "Designed and implemented interfaces for a Google Cloud product and refactored legacy code across three device platforms to improve load times.",
@@ -150,8 +150,9 @@ const SITE = {
     {
       degree: "B.S. in Computer Science, University of Maryland, College Park",
       school: "College of Computer, Mathematical, and Natural Sciences",
-      logo: "images/logos/umd-seal.png",
-      period: "Expected December 2026",
+      banner: "images/logos/umd-cs.png",
+      bannerAlt: "University of Maryland Department of Computer Science",
+      period: "December 2026",
       bullets: [
         "Computer Science Honors · Dean’s List, Fall 2020 – Spring 2023 (six semesters)",
         "Minors: Creative Writing; Innovation and Entrepreneurship; ACES Minor in Cybersecurity (Honors)",
@@ -179,7 +180,7 @@ const SITE = {
     {
       role: "I4C Student Advisory Board",
       org: "",
-      logoBlank: true,
+      logo: "images/logos/umd-seal.png",
       period: "Jan 2019 – May 2020",
       bullets: ["Helped organize computer science talks for underrepresented students."],
     },
