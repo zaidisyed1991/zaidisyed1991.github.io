@@ -95,6 +95,11 @@ section.block > h2 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 1
 .card h3 a { color: var(--ink); }
 .card .more { margin-top: auto; font-weight: 600; }
 
+
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.venue-logo { height: 48px; width: auto; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
+.article .card-top { margin-bottom: .2rem; }
+
 .badge {
   display: inline-block; align-self: flex-start; font-family: var(--mono); font-size: .72rem; letter-spacing: .04em;
   text-transform: uppercase; padding: .15rem .55rem; border-radius: 999px;

@@ -31,6 +31,8 @@ const SITE = {
       subtitle: "Task-Agnostic Contrastive pre-Training for Inter-Agent Communication",
       status: "Published · AAMAS 2025",
       wip: false,
+      logo: "images/aamas-2025-logo.png",
+      logoAlt: "AAMAS 2025, Detroit",
       summary: "Contrastive pre-training of a communication mechanism so that agents can “see” beyond their sight range through messages, and keep coordinating when the sight range at test time differs from training. Third author; sole undergraduate researcher.",
       page: "research/tactic.html",
     },

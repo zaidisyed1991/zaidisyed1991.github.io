@@ -42,7 +42,8 @@
   var sections = [
     ["research", "Research", function (list) {
       return '<div class="cards">' + list.map(function (r) {
-        return '<article class="card"><span class="badge' + (r.wip ? " wip" : "") + '">' + esc(r.status) + "</span>" +
+        return '<article class="card"><div class="card-top"><span class="badge' + (r.wip ? " wip" : "") + '">' + esc(r.status) + "</span>" +
+          (r.logo ? '<img class="venue-logo" src="' + esc(r.logo) + '" alt="' + esc(r.logoAlt || "") + '" width="120" height="48" />' : "") + "</div>" +
           '<h3><a href="' + esc(r.page) + '">' + esc(r.title) + "</a></h3>" +
           '<div class="muted small">' + esc(r.subtitle) + "</div><p>" + esc(r.summary) + "</p>" +
           '<a class="more" href="' + esc(r.page) + '">Read the full write-up →</a></article>';
