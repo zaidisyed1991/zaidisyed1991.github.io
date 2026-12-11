@@ -22,7 +22,7 @@
   --surface: #212529;
   --ink: #f2f2f2;
   --text: #e8e8e8;
-  --muted: #9b9b9b;
+  --muted: #bcbcbc;
   --border: #424246;
   --accent: #2698ba;
   --accent-soft: #1d3a44;
@@ -123,16 +123,19 @@ section.block > h2 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 1
 
 
 /* Organization logos: plain marks that sit directly on the page */
-.entry.has-logo { display: grid; grid-template-columns: 52px 1fr; gap: 1.2rem; align-items: start; }
-.org-logo { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
-.org-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.entry.has-logo { display: grid; grid-template-columns: 76px 1fr; gap: 1.2rem; align-items: start; }
+.org-logo { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
+.org-logo img { max-width: 52px; max-height: 52px; width: auto; height: auto; object-fit: contain; display: block; }
+.org-logo img[src$="umd-seal.png"] { max-width: 76px; max-height: 76px; width: 76px; height: auto; }
 .org-logo img[src$="wisecities.png"] { border-radius: 11px; }
 .logo-dark { display: none !important; }
 [data-theme="dark"] .logo-light { display: none !important; }
 [data-theme="dark"] .logo-dark { display: block !important; }
 @media (max-width: 560px) {
-  .entry.has-logo { grid-template-columns: 40px 1fr; gap: .8rem; }
-  .org-logo { width: 40px; height: 40px; }
+  .entry.has-logo { grid-template-columns: 56px 1fr; gap: .8rem; }
+  .org-logo { width: 56px; height: 56px; }
+  .org-logo img { max-width: 40px; max-height: 40px; }
+  .org-logo img[src$="umd-seal.png"] { max-width: 56px; max-height: 56px; width: 56px; }
 }
 
 /* Footer */
@@ -174,4 +177,4 @@ table.data tr.hl td { font-weight: 700; color: var(--ink); }
 [hidden] { display: none !important; }
 
 /* UMD seal has black lettering: sit it on a plain white disc in dark mode (artwork itself unaltered) */
-[data-theme="dark"] .org-logo img[src$="umd-seal.png"] { background: #ffffff; border-radius: 50%; padding: 3px; }
+[data-theme="dark"] .org-logo img[src$="umd-seal.png"] { background: #ffffff; border-radius: 50%; padding: 4px; box-sizing: border-box; }
