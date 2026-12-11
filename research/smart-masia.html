@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SMART-MASIA — Syed Zaidi</title>
+  <meta name="description" content="SMART-MASIA: Causal and Relational Coordination in Multi-Agent Reinforcement Learning. Undergraduate honors thesis." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b7f86'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='bold'>SZ</text></svg>" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Syed Zaidi</a>
+    <nav aria-label="Primary">
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </header>
+
+  <main id="main" class="wrap article">
+    <p class="crumbs"><a href="../index.html#research">← Research</a></p>
+    <span class="badge wip">Honors thesis · preprint · not peer reviewed</span>
+    <h1>SMART-MASIA: Causal and Relational Coordination in Multi-Agent Reinforcement Learning</h1>
+
+    <dl class="meta">
+      <dt>Author</dt><dd><strong>Syed Zaidi</strong></dd>
+      <dt>Advisor</dt><dd>Prof. Pratap Tokekar, Department of Computer Science, University of Maryland</dd>
+      <dt>Type</dt><dd>Undergraduate Computer Science Honors Thesis (25 pages), December 2026</dd>
+      <dt>Status</dt><dd>Thesis available as a preprint. Not peer reviewed. Implementation in development and not yet public.</dd>
+      <dt>Links</dt><dd><a href="../SMART-MASIA.pdf">Thesis PDF</a></dd>
+    </dl>
+
+    <h2>Problem and motivation</h2>
+    <p>Cooperative MARL suffers from sample inefficiency and from non-stationarity caused by agents adapting at the same time. Both get worse when agents cannot observe one another and must coordinate through what they communicate. The thesis studies this setting directly: in a four-way junction, two agents on perpendicular roads each know their own position, velocity, and route but cannot see the other, so whichever one brakes must decide from a learned message.</p>
+
+    <h2>Method</h2>
+    <p>SMART-MASIA combines two existing lines of work: SMART supplies a per-agent summary of history, and MASIA shares it.</p>
+    <ul>
+      <li><strong>Per-agent temporal encoder:</strong> a causally masked <em>Control Transformer</em>, pretrained on offline trajectories with self-supervised dynamics objectives.</li>
+      <li><strong>Team communication:</strong> a permutation-invariant <em>Information Aggregation Encoder</em> (IAE) with per-agent focused context, so the policy does not depend on the order of agents.</li>
+      <li><strong>Five pretraining objectives:</strong> forward dynamics, inverse dynamics, masked hindsight control, local risk forecasting, and latent rollout.</li>
+      <li><strong>Policy learning:</strong> MAPPO with centralized training and decentralized execution.</li>
+    </ul>
+
+    <figure>
+      <img src="../images/smart-masia-architecture.png" alt="Architecture diagram: per-agent histories pass through Control Transformers to messages, which are aggregated by the IAE self-attention, then a focusing cross-attention network feeds the actor; a centralised critic is used in training only." loading="lazy" />
+      <figcaption><strong>The Causal-Relational Flow.</strong> Each agent encodes its own history; messages are broadcast and aggregated permutation-invariantly. Everything above the dashed line runs on the agent at execution; the critic and the projection head are used only in training. Figure 1 of the thesis.</figcaption>
+    </figure>
+
+    <h2>Experimental setup</h2>
+    <p>Experiments use the <strong>Traffic Junction</strong> environment in three configurations (5 agents, 5 agents with twice the training budget, and 20 agents). Every cell uses <strong>8 seeds</strong>, with comparisons against frozen-encoder, end-to-end, and recurrent baselines (with and without the IAE). Intervals reported are 95% intervals on per-seed differences.</p>
+
+    <h2>Results</h2>
+    <table class="data" aria-label="Mean episode return by method">
+      <caption class="muted small" style="text-align:left;padding-bottom:.4rem">Mean episode return, sampled full-episode evaluation, 8 seeds (higher is better). Table 2 of the thesis.</caption>
+      <thead><tr><th>Method</th><th>5-agent</th><th>5-agent, 2×</th><th>20-agent</th></tr></thead>
+      <tbody>
+        <tr><td>Control Transformer, untrained (frozen)</td><td>−12.15</td><td>−11.77</td><td>−67.26</td></tr>
+        <tr><td>Control Transformer, end-to-end</td><td>−12.27</td><td>−12.24</td><td>—</td></tr>
+        <tr><td>RNN, no communication</td><td>−10.65</td><td>−10.22</td><td>—</td></tr>
+        <tr><td>RNN + IAE</td><td>−10.66</td><td>−9.56</td><td>—</td></tr>
+        <tr class="hl"><td>SMART-MASIA (pretrained)</td><td>−8.59</td><td>−7.61</td><td>−62.01</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Pretraining is what makes the transformer competitive.</strong> The pretrained encoder improves on an untrained encoder of the same architecture and on the end-to-end transformer in both 5-agent configurations. Without pretraining, the transformer falls below the recurrent baselines and does not improve on a frozen random encoder.</li>
+      <li><strong>Parity, not superiority, against recurrent baselines.</strong> Against the recurrent baseline without communication the difference is not distinguishable from zero. One interval excludes zero (against RNN+IAE, 5-agent), but it rests on a single seed whose policy stopped moving. In the 20-agent configuration the comparison is inconclusive.</li>
+      <li><strong>No component synergy and no benefit from staging.</strong> The combined probe does not beat the better single component, and a constant weighting of the relational objectives matches the staged schedule.</li>
+      <li><strong>The channel matters, but its content is not shown to.</strong> Zeroing messages hurts the pretrained model, but permuting messages across agents or substituting the previous episode&rsquo;s messages produces null effects. The policy depends on the channel being <em>present</em>, not demonstrably on what it says.</li>
+    </ul>
+
+    <figure>
+      <img src="../images/smart-masia-paired-differences.png" alt="Forest plot of thirteen paired comparisons showing the difference in mean return with 95% confidence intervals; five exclude zero." loading="lazy" />
+      <figcaption><strong>Every paired comparison on one axis</strong> (difference in mean return, 8 seeds, 95% CI; intervals excluding zero drawn dark). Five of the thirteen exclude zero. Figure 4 of the thesis.</figcaption>
+    </figure>
+
+    <div class="callout warn">
+      <p><strong>Higher return is not the same as better task completion.</strong> The behavioural effect of pretraining is a shift toward caution that follows from the reward shape: pretrained policies collide less but time out more, with no gain in success rate. No arm&rsquo;s mean success rate exceeds 0.26 at this budget. In 4 of 24 pretrained runs the policy stops moving altogether; no baseline run does under the same sampled evaluation. Because a collision costs far more than waiting, such a policy can still score well on return.</p>
+    </div>
+
+    <figure>
+      <img src="../images/smart-masia-outcomes.png" alt="Bar charts of success, collision and timeout rates for five methods in the 5-agent and 5-agent 2x budget configurations." loading="lazy" />
+      <figcaption><strong>Episode outcomes</strong> reported separately as success, collision, and timeout rates (8 seeds). The pretrained arm converts collisions into timeouts most strongly; its success bar is no taller than any other. Figure 15 of the thesis.</figcaption>
+    </figure>
+
+    <h2>Limitations and open questions</h2>
+    <ul>
+      <li>Only 8 seeds per cell and a single environment family (Traffic Junction).</li>
+      <li>QMIX, QPLEX, and a tuned MAPPO baseline were not implemented in this study, so no claim of broad benchmark superiority is made.</li>
+      <li>The robustness of the pretrained encoder to distribution shift was not established, and the 20-agent comparison is inconclusive.</li>
+      <li>Keeping agent identity in a separate slot of the message is retained as a design choice but is untestable in this environment.</li>
+      <li>A different collision-to-success reward ratio would likely change the ranking of the arms.</li>
+    </ul>
+
+    <h2>Status</h2>
+    <p>The thesis is available as a preprint (not peer reviewed). The implementation is still in development and is not yet public. I plan to pursue publication in 2027; no submission or acceptance has occurred.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="../index.html">← Back to homepage</a><a href="mailto:szaidi@umd.edu">szaidi@umd.edu</a><a href="https://github.com/zaidisyed1991" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="copy">© 2026 Syed Zaidi</div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+</body>
+</html>

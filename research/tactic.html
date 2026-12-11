@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TACTIC — Syed Zaidi</title>
+  <meta name="description" content="TACTIC: Task-Agnostic Contrastive pre-Training for Inter-Agent Communication (AAMAS 2025)." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b7f86'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='bold'>SZ</text></svg>" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Syed Zaidi</a>
+    <nav aria-label="Primary">
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </header>
+
+  <main id="main" class="wrap article">
+    <p class="crumbs"><a href="../index.html#research">← Research</a></p>
+    <span class="badge">Published · AAMAS 2025</span>
+    <h1>TACTIC: Task-Agnostic Contrastive pre-Training for Inter-Agent Communication</h1>
+
+    <dl class="meta">
+      <dt>Authors</dt><dd>Peihong Yu, Manav Mishra, <strong>Syed Zaidi</strong>, Pratap Tokekar</dd>
+      <dt>My role</dt><dd>Third author; sole undergraduate researcher on the project</dd>
+      <dt>Venue</dt><dd>Proceedings of AAMAS 2025 (IFAAMAS)</dd>
+      <dt>Context</dt><dd>Robotics Algorithms &amp; Autonomous Systems (RAAS) Lab, University of Maryland</dd>
+      <dt>Links</dt><dd><a href="https://arxiv.org/abs/2501.02174" target="_blank" rel="noopener">arXiv:2501.02174</a> · <a href="https://arxiv.org/pdf/2501.02174" target="_blank" rel="noopener">PDF</a></dd>
+    </dl>
+
+    <h2>Problem and motivation</h2>
+    <p>In cooperative multi-agent reinforcement learning (MARL), each agent usually sees only a limited area around itself, its <em>sight range</em>. This creates the <strong>sight range dilemma</strong>: with a narrow sight range, agents lack the information needed to coordinate; with a very wide one, they are distracted by excess information and learn worse. Communication could help, but existing methods tend to generalize poorly when the sight range at execution time differs from the one used in training.</p>
+
+    <h2>Method</h2>
+    <p>TACTIC pre-trains a communication mechanism offline with contrastive learning, so that agents can effectively &ldquo;see&rdquo; beyond their own sight range through messages. It has three components:</p>
+    <ul>
+      <li>an <strong>egocentric state encoder</strong> that embeds the full state from each agent&rsquo;s own perspective;</li>
+      <li>an <strong>adaptive message generator</strong> that produces messages from a partial observation, trained with randomly varied sight ranges so it does not overfit to one;</li>
+      <li>a <strong>message-observation integrator</strong> that combines an agent&rsquo;s local observation with the messages it receives.</li>
+    </ul>
+    <p>Two supervised-contrastive objectives drive the pre-training: <em>Global Information Alignment</em>, which aligns egocentric embeddings across agents and timesteps, and <em>Feature Integration Alignment</em>, which aligns the integrated (observation + messages) feature with the agent&rsquo;s egocentric embedding. Auxiliary reconstruction and dynamics (forward and inverse) losses encourage informative, temporally coherent representations. The pre-trained modules are then integrated with QMIX for online policy learning.</p>
+
+    <figure>
+      <img src="../images/tactic-offline-pipeline.png" alt="Diagram of TACTIC's offline training pipeline: message generator, message-observation integrator, egocentric state encoder, two contrastive losses, and auxiliary reconstruction and dynamics losses." loading="lazy" />
+      <figcaption><strong>Offline training pipeline.</strong> Figure 3 of Yu, Mishra, Zaidi &amp; Tokekar (2025), reproduced from the <a href="https://arxiv.org/abs/2501.02174" target="_blank" rel="noopener">arXiv paper</a>.</figcaption>
+    </figure>
+
+    <h2>Experimental setup</h2>
+    <p>Evaluation uses the <strong>SMACv2</strong> StarCraft II benchmark on Terran, Protoss, and Zerg maps, each with 5, 10, and 20 agents. Baselines are QMIX, QMIX-Att, NDQ, and TarMAC. Policies are trained at one sight range and tested across a range of others, so the key question is generalization across sight ranges.</p>
+
+    <figure>
+      <img src="../images/tactic-training-curves.png" alt="Grid of training curves showing mean battle win rate over timesteps for TACTIC and four baselines across Protoss, Terran and Zerg maps at several sight-range ratios." loading="lazy" />
+      <figcaption><strong>Online policy-learning curves</strong> for TACTIC and baselines under different environment setups (mean battle win rate). Figure 8 of Yu et al. (2025), reproduced from the <a href="https://arxiv.org/abs/2501.02174" target="_blank" rel="noopener">arXiv paper</a>.</figcaption>
+    </figure>
+
+    <h2>Results</h2>
+    <p>The paper reports that TACTIC outperforms state-of-the-art MARL baselines, with and without communication, at generalizing to sight ranges different from those used in training, with the largest gaps in cases of extremely limited or extensive observability. In ablations, removing either auxiliary loss (reconstruction or dynamics) alone had little effect, while removing both caused a significant performance drop. The choice of offline dataset (exploratory versus random trajectories) made only a slight difference.</p>
+    <p>For exact numbers, learning curves, and the full set of generalization heatmaps, please see the <a href="https://arxiv.org/pdf/2501.02174" target="_blank" rel="noopener">paper</a>.</p>
+
+    <h2>My contribution</h2>
+    <p>I contributed to this work as a research assistant in the RAAS Lab, supervised by Prof. Pratap Tokekar, and am the third author. I was the only undergraduate researcher on the project. My research infrastructure work in the lab included distributed PyTorch training pipelines with automated hyperparameter sweeps in Weights &amp; Biases.</p>
+
+    <h2>Limitations and open questions</h2>
+    <ul>
+      <li>Evaluation is confined to the SMACv2 benchmark; transfer to other domains is not established in the paper.</li>
+      <li>The communication mechanism is built on QMIX-style value decomposition; how it combines with other MARL algorithms is an open question.</li>
+    </ul>
+
+    <p class="muted small">Figures are reproduced from the published paper for illustration with attribution; all rights remain with the authors and publisher.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="../index.html">← Back to homepage</a><a href="mailto:szaidi@umd.edu">szaidi@umd.edu</a><a href="https://github.com/zaidisyed1991" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="copy">© 2026 Syed Zaidi</div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+</body>
+</html>
