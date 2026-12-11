@@ -8,7 +8,6 @@ const SITE = {
   profile: {
     name: "Syed Zaidi",
     headline: "Computer Science Researcher & Engineer",
-    subtitle: "AI Engineer @ Leidos \u2022 B.S. Computer Science @ UMD",
     tagline: "Researching how intelligent agents learn, communicate, and coordinate.",
     photo: "images/profile.jpg",
     location: "San Diego, California",

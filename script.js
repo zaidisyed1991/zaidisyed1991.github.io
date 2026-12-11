@@ -13,18 +13,13 @@
   var a = function (t, u) { return '<a href="' + esc(u) + '"' + ext(u) + ">" + esc(t) + "</a>"; };
 
   // Hero
-  var parts = P.name.split(" ");
-  $("name").innerHTML = "<strong>" + esc(parts[0]) + "</strong> " + esc(parts.slice(1).join(" "));
-  $("subtitle").textContent = P.subtitle || P.headline;
+  $("name").textContent = P.name;
+  $("headline").textContent = P.headline;
   $("tagline").textContent = P.tagline;
   $("photo").src = P.photo;
   $("bio").innerHTML = S.bio.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
-  var iconFor = { "GitHub": "fa-brands fa-github", "LinkedIn": "fa-brands fa-linkedin", "Google Scholar": "ai ai-google-scholar" };
-  var icons = '<a href="mailto:' + esc(P.email) + '" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>';
-  Object.keys(P.links).forEach(function (k) {
-    icons += '<a href="' + esc(P.links[k]) + '"' + ext(P.links[k]) + ' aria-label="' + esc(k) + '" title="' + esc(k) + '"><i class="' + (iconFor[k] || "fa-solid fa-link") + '"></i></a>';
-  });
-  $("heroIcons").innerHTML = icons;
+  $("heroLinks").innerHTML = Object.keys(P.links).map(function (k) { return a(k, P.links[k]); }).join("") +
+    a("Email", "mailto:" + P.email);
   if (P.cv) { $("cvBtn").href = P.cv; } else { $("cvBtn").hidden = true; }
 
   // Footer
