@@ -13,13 +13,18 @@
   var a = function (t, u) { return '<a href="' + esc(u) + '"' + ext(u) + ">" + esc(t) + "</a>"; };
 
   // Hero
-  $("name").textContent = P.name;
-  $("headline").textContent = P.headline;
+  var parts = P.name.split(" ");
+  $("name").innerHTML = "<strong>" + esc(parts[0]) + "</strong> " + esc(parts.slice(1).join(" "));
+  $("subtitle").textContent = P.subtitle || P.headline;
   $("tagline").textContent = P.tagline;
   $("photo").src = P.photo;
   $("bio").innerHTML = S.bio.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
-  $("heroLinks").innerHTML = Object.keys(P.links).map(function (k) { return a(k, P.links[k]); }).join("") +
-    a("Email", "mailto:" + P.email);
+  var iconFor = { "GitHub": "fa-brands fa-github", "LinkedIn": "fa-brands fa-linkedin", "Google Scholar": "ai ai-google-scholar" };
+  var icons = '<a href="mailto:' + esc(P.email) + '" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>';
+  Object.keys(P.links).forEach(function (k) {
+    icons += '<a href="' + esc(P.links[k]) + '"' + ext(P.links[k]) + ' aria-label="' + esc(k) + '" title="' + esc(k) + '"><i class="' + (iconFor[k] || "fa-solid fa-link") + '"></i></a>';
+  });
+  $("heroIcons").innerHTML = icons;
   if (P.cv) { $("cvBtn").href = P.cv; } else { $("cvBtn").hidden = true; }
 
   // Footer
@@ -33,7 +38,7 @@
     var org = e.org || e.school || "";
     var place = e.place ? " · " + e.place : "";
     var mark = e.logo
-      ? '<div class="org-logo"><img class="' + (e.logoDark ? "logo-light" : "") + '" src="' + esc(e.logo) + '" alt="" loading="lazy" />' +
+      ? '<div class="org-logo' + (/seal/.test(e.logo) ? " seal" : "") + '"><img class="' + (e.logoDark ? "logo-light" : "") + '" src="' + esc(e.logo) + '" alt="" loading="lazy" />' +
         (e.logoDark ? '<img class="logo-dark" src="' + esc(e.logoDark) + '" alt="" loading="lazy" />' : "") + "</div>"
       : e.logoBlank ? '<div class="org-logo" aria-hidden="true"></div>' : "";
     var body = '<div class="entry-head"><div><span class="entry-title">' + esc(t) + "</span>" +

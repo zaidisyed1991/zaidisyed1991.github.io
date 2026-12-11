@@ -1,11 +1,11 @@
 /* Syed Zaidi — personal site. Navy ink + teal accent, light/dark. */
 :root {
-  --bg: #f6f8fa;
+  --bg: #ffffff;
   --surface: #ffffff;
   --ink: #0f1b2d;
-  --text: #223048;
-  --muted: #5d6b82;
-  --border: #dde3ec;
+  --text: #111827;
+  --muted: #4b5563;
+  --border: #d5dbe5;
   --accent: #0b7f86;
   --accent-soft: #e0f2f3;
   --accent-ink: #ffffff;
@@ -21,8 +21,8 @@
   --bg: #1c1c1d;
   --surface: #212529;
   --ink: #f2f2f2;
-  --text: #e8e8e8;
-  --muted: #bcbcbc;
+  --text: #f2f2f2;
+  --muted: #c8c8c8;
   --border: #424246;
   --accent: #2698ba;
   --accent-soft: #1d3a44;
@@ -34,7 +34,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
-  margin: 0; font-family: var(--sans); font-size: 16.5px; line-height: 1.65;
+  margin: 0; font-family: var(--sans); font-size: 17.5px; line-height: 1.7;
   background: var(--bg); color: var(--text);
 }
 a { color: var(--accent); text-decoration: none; }
@@ -63,21 +63,41 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: minmax(240px, 300px) 1fr; gap: 3rem; align-items: center; padding: 3.5rem 0 2.5rem; }
-.hero img { justify-self: start; width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 15%; border-radius: 20px; border: 1px solid var(--border); background: var(--border); }
-.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 .4rem; }
-.hero h1 { font-family: var(--serif); font-size: clamp(2.1rem, 5vw, 3rem); margin: 0 0 .3rem; }
-.hero .tagline { font-size: 1.2rem; color: var(--muted); margin: 0 0 1rem; }
-.hero p { margin: .6rem 0; max-width: 62ch; }
-.actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.3rem; }
+/* Banner + hero */
+.banner {
+  position: relative; color: #fff; overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 35%, rgba(38, 152, 186, .55), transparent 42%),
+    radial-gradient(circle at 70% 65%, rgba(224, 178, 70, .30), transparent 38%),
+    radial-gradient(circle at 92% 20%, rgba(120, 90, 200, .30), transparent 35%),
+    #0f1b2d;
+}
+.banner-inner { padding-top: 3.2rem; padding-bottom: 3.4rem; }
+.banner h1 { font-family: var(--sans); font-weight: 300; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.banner h1 strong { font-weight: 700; }
+.subtitle { margin: .5rem 0 0; font-size: 1.15rem; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+
+.hero { display: grid; grid-template-columns: 1fr 260px; gap: 3rem; align-items: start; padding: 0 0 2.5rem; }
+.hero-text { padding-top: 2rem; min-width: 0; }
+.lead { font-size: 1.25rem; font-weight: 600; color: var(--ink); margin: 0 0 1rem; }
+.hero-text p { margin: .8rem 0; max-width: 64ch; }
+.hero-side { position: relative; z-index: 2; margin-top: -5.2rem; text-align: center; }
+.hero-side img {
+  width: 240px; height: 240px; border-radius: 50%; object-fit: cover; object-position: center 18%;
+  border: 4px solid var(--surface); box-shadow: 0 4px 18px rgba(0,0,0,.28); background: var(--border);
+}
+.icons { display: flex; justify-content: center; gap: .9rem; margin-top: 1.1rem; font-size: 1.6rem; }
+.icons a { color: var(--ink); line-height: 1; padding: .15rem; }
+.icons a:hover { color: var(--accent); text-decoration: none; }
+.icons-cap { font-size: .9rem; color: var(--muted); margin-top: .4rem; }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.4rem; }
 .btn {
   display: inline-block; padding: .55rem 1.05rem; border-radius: 8px; font-weight: 600; font-size: .95rem;
   border: 1px solid var(--accent); color: var(--accent); background: transparent;
 }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
 .btn:hover { text-decoration: none; filter: brightness(1.08); }
-.links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: .92rem; }
+.links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: .95rem; }
 
 /* Sections */
 section.block { padding: 2.5rem 0; border-top: 1px solid var(--border); }
@@ -123,20 +143,24 @@ section.block > h2 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 1
 
 
 /* Organization logos: plain marks that sit directly on the page */
-.entry.has-logo { display: grid; grid-template-columns: 76px 1fr; gap: 1.2rem; align-items: start; }
-.org-logo { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
+.entry.has-logo { display: grid; grid-template-columns: 84px 1fr; gap: 1.2rem; align-items: start; }
+.org-logo { width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; }
 .org-logo img { max-width: 52px; max-height: 52px; width: auto; height: auto; object-fit: contain; display: block; }
-.org-logo img[src$="umd-seal.png"] { max-width: 76px; max-height: 76px; width: 76px; height: auto; }
 .org-logo img[src$="wisecities.png"] { border-radius: 11px; }
 .logo-dark { display: none !important; }
 [data-theme="dark"] .logo-light { display: none !important; }
 [data-theme="dark"] .logo-dark { display: block !important; }
 @media (max-width: 560px) {
-  .entry.has-logo { grid-template-columns: 56px 1fr; gap: .8rem; }
-  .org-logo { width: 56px; height: 56px; }
+  .entry.has-logo { grid-template-columns: 60px 1fr; gap: .8rem; }
+  .org-logo { width: 60px; height: 60px; }
   .org-logo img { max-width: 40px; max-height: 40px; }
-  .org-logo img[src$="umd-seal.png"] { max-width: 56px; max-height: 56px; width: 56px; }
 }
+
+/* UMD seal: lettering is black, so in dark mode the wrapper (not the image) becomes a white disc.
+   The seal art is fully inside the disc, so no letters are clipped. */
+.org-logo.seal img { max-width: 70px; max-height: 70px; width: 70px; height: auto; }
+[data-theme="dark"] .org-logo.seal { background: #ffffff; border-radius: 50%; }
+@media (max-width: 560px) { .org-logo.seal img { max-width: 50px; max-height: 50px; width: 50px; } }
 
 /* Footer */
 footer { border-top: 1px solid var(--border); margin-top: 2rem; padding: 2.5rem 0 3rem; background: var(--surface); }
@@ -165,8 +189,11 @@ table.data tr.hl td { font-weight: 700; color: var(--ink); }
 .crumbs { font-size: .88rem; }
 
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; text-align: left; padding-top: 2rem; }
-  .hero img { max-width: 220px; }
+  .hero { grid-template-columns: 1fr; gap: 1rem; }
+  .banner-inner { padding-bottom: 5rem; }
+  .hero-side { order: -1; margin-top: -4rem; }
+  .hero-side img { width: 190px; height: 190px; }
+  .hero-text { padding-top: .5rem; }
   .topbar nav { display: none; }
   .topbar { justify-content: space-between; }
   .meta { grid-template-columns: 1fr; }
@@ -176,5 +203,3 @@ table.data tr.hl td { font-weight: 700; color: var(--ink); }
 
 [hidden] { display: none !important; }
 
-/* UMD seal has black lettering: sit it on a plain white disc in dark mode (artwork itself unaltered) */
-[data-theme="dark"] .org-logo img[src$="umd-seal.png"] { background: #ffffff; border-radius: 50%; padding: 4px; box-sizing: border-box; }
